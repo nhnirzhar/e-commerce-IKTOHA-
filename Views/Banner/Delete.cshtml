@@ -1,0 +1,28 @@
+﻿@model IKTOHA.Web.Models.Banner
+
+<h2>Delete Banner</h2>
+
+<div class="alert alert-danger">
+
+    Are you sure you want to delete:
+
+    <strong>@Model.Title</strong> ?
+
+</div>
+
+<form asp-action="Delete">
+
+    <input asp-for="Id" type="hidden" />
+
+    <button class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+
+</form>

@@ -1,0 +1,37 @@
+﻿@model IKTOHA.Web.Models.Banner
+
+<h2>Add Banner</h2>
+
+<form method="post"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Title"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Banner Image</label>
+        <input type="file"
+               name="ImageFile"
+               class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+
+        <input asp-for="IsActive"
+               class="form-check-input" />
+
+        <label asp-for="IsActive"
+               class="form-check-label">
+            Active Banner
+        </label>
+
+    </div>
+
+    <button class="btn btn-dark">
+        Save Banner
+    </button>
+
+</form>

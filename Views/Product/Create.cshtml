@@ -1,0 +1,106 @@
+﻿@model IKTOHA.Web.ViewModels.ProductCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<h2>Create Product</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <!-- NAME -->
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <!-- SHORT DESCRIPTION -->
+    <div class="mb-3">
+        <label>Short Description</label>
+        <input asp-for="ShortDescription" class="form-control" />
+    </div>
+
+    <!-- FULL DESCRIPTION -->
+    <div class="mb-3">
+
+        <label>Description</label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="6"></textarea>
+
+        <small class="text-muted">
+            Enter one feature per line.
+            Each line will appear as a bullet point.
+        </small>
+
+    </div>
+
+    <!-- PRICE -->
+    <div class="mb-3">
+        <label>Regular Price</label>
+        <input asp-for="OldPrice"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="mb-3">
+        <label>Category</label>
+
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.Categories"
+                class="form-control">
+            <option value="">Select Category</option>
+        </select>
+    </div>
+
+    <!-- MULTIPLE IMAGES -->
+    <div class="mb-3">
+        <label>Product Images</label>
+        <input asp-for="ImageFiles"
+               multiple
+               class="form-control" />
+    </div>
+
+    <hr />
+
+    <h4>Size Stock Management</h4>
+
+    <!-- SIZE STOCKS -->
+    <div class="row">
+
+        <div class="col-md-3">
+            <label>S Size Stock</label>
+            <input asp-for="StockS" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label>M Size Stock</label>
+            <input asp-for="StockM" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label>L Size Stock</label>
+            <input asp-for="StockL" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label>XL Size Stock</label>
+            <input asp-for="StockXL" class="form-control" />
+        </div>
+
+    </div>
+
+    <hr />
+
+    <!-- SUBMIT -->
+    <button type="submit" class="btn btn-dark mt-3">
+        Save Product
+    </button>
+
+</form>

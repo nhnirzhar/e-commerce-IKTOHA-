@@ -1,0 +1,257 @@
+﻿@model IKTOHA.Web.Models.Order
+
+<div class="container mt-5">
+
+    <h2>
+        Order #@Model.Id
+    </h2>
+
+    <hr />
+
+    <h4>Customer Information</h4>
+
+    <p>
+        <strong>Name:</strong>
+        @Model.CustomerName
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        @Model.Phone
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        @Model.Email
+    </p>
+
+    <p>
+        <strong>Address:</strong>
+        @Model.Address
+    </p>
+
+    <hr />
+    <hr />
+
+    <h4>Order Status</h4>
+
+    @if (User.IsInRole("Admin"))
+    {
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <form asp-action="UpdateStatus"
+              method="post">
+
+            <input type="hidden"
+                   name="orderId"
+                   value="@Model.Id" />
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <select name="status" class="form-select">
+
+                        <option value="Pending"
+                                selected="@(Model.Status == "Pending")">
+                            Pending
+                        </option>
+
+                        <option value="Confirmed"
+                                selected="@(Model.Status == "Confirmed")">
+                            Confirmed
+                        </option>
+
+                        <option value="Packed"
+                                selected="@(Model.Status == "Packed")">
+                            Packed
+                        </option>
+
+                        <option value="Shipped"
+                                selected="@(Model.Status == "Shipped")">
+                            Shipped
+                        </option>
+
+                        <option value="Delivered"
+                                selected="@(Model.Status == "Delivered")">
+                            Delivered
+                        </option>
+
+                        <option value="Cancelled"
+                                selected="@(Model.Status == "Cancelled")">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button type="submit"
+                            class="btn btn-dark">
+
+                        Update
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-info">
+
+            Current Status:
+            <strong>@Model.Status</strong>
+
+        </div>
+    }
+
+    <hr />
+
+    <h4>Order Progress</h4>
+
+    @{
+        int progress = 0;
+
+        switch (Model.Status)
+        {
+            case "Pending":
+                progress = 20;
+                break;
+
+            case "Confirmed":
+                progress = 40;
+                break;
+
+            case "Packed":
+                progress = 60;
+                break;
+
+            case "Shipped":
+                progress = 80;
+                break;
+
+            case "Delivered":
+                progress = 100;
+                break;
+
+            case "Cancelled":
+                progress = 0;
+                break;
+        }
+    }
+
+    @if (Model.Status == "Cancelled")
+    {
+        <div class="alert alert-danger">
+            Order Cancelled
+        </div>
+    }
+    else
+    {
+        <div class="mb-3">
+
+            <div class="progress" style="height:12px;">
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width:@progress%">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row text-center">
+
+            <div class="col">
+                <i class="bi bi-receipt fs-3"></i>
+                <br />
+                <small>Pending</small>
+            </div>
+
+            <div class="col">
+                <i class="bi bi-check-circle fs-3"></i>
+                <br />
+                <small>Confirmed</small>
+            </div>
+
+            <div class="col">
+                <i class="bi bi-box-seam fs-3"></i>
+                <br />
+                <small>Packed</small>
+            </div>
+
+            <div class="col">
+                <i class="bi bi-truck fs-3"></i>
+                <br />
+                <small>Shipped</small>
+            </div>
+
+            <div class="col">
+                <i class="bi bi-house-check fs-3"></i>
+                <br />
+                <small>Delivered</small>
+            </div>
+
+        </div>
+    }
+
+    <h4>Order Items</h4>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Size</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model.OrderItems)
+            {
+                <tr>
+
+                    <td>
+                        @item.ProductName
+                    </td>
+
+                    <td>
+                        @item.Size
+                    </td>
+
+                    <td>
+                        @item.Quantity
+                    </td>
+
+                    <td>
+                        ৳ @item.Price
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    <h4 class="text-end">
+
+        Total:
+        ৳ @Model.TotalAmount
+
+    </h4>
+
+</div>

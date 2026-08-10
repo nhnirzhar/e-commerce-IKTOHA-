@@ -1,0 +1,122 @@
+﻿@model IEnumerable<IKTOHA.Web.Models.Order>
+
+<div class="container mt-5">
+
+    <h2>Orders</h2>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var order in Model)
+            {
+                <tr>
+
+                    <td>
+                        #@order.Id
+                    </td>
+
+                    <td>
+                        @order.CustomerName
+                    </td>
+
+                    <td>
+                        @order.Phone
+                    </td>
+
+                    <td>
+                        @order.OrderDate.ToString("dd MMM yyyy")
+                    </td>
+
+                    <td>
+                        ৳ @order.TotalAmount
+                    </td>
+
+                    <td>
+
+                        @switch (order.Status)
+                        {
+                            case "Pending":
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+                                break;
+
+                            case "Confirmed":
+                                <span class="badge bg-info">
+                                    Confirmed
+                                </span>
+                                break;
+
+                            case "Packed":
+                                <span class="badge bg-secondary">
+                                    Packed
+                                </span>
+                                break;
+
+                            case "Shipped":
+                                <span class="badge bg-primary">
+                                    Shipped
+                                </span>
+                                break;
+
+                            case "Delivered":
+                                <span class="badge bg-success">
+                                    Delivered
+                                </span>
+                                break;
+
+                            default:
+                                <span class="badge bg-danger">
+                                    Cancelled
+                                </span>
+                                break;
+                        }
+
+                    </td>
+
+                    <td>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="btn btn-dark btn-sm">
+
+                                Manage
+
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="btn btn-outline-dark btn-sm">
+
+                                Details
+
+                            </a>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

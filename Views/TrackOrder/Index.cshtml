@@ -1,0 +1,114 @@
+﻿@model IKTOHA.Web.ViewModels.TrackOrderViewModel
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Track Your Order
+    </h2>
+
+    <form method="post">
+
+        <div class="row">
+
+            <div class="col-md-8">
+
+                <input asp-for="Phone"
+                       class="form-control"
+                       placeholder="Enter Phone Number" />
+
+            </div>
+
+            <div class="col-md-4">
+
+                <button class="btn btn-dark w-100">
+                    Track Order
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <hr />
+
+    @if (ViewBag.Orders != null)
+    {
+        var orders =
+            ViewBag.Orders as List<IKTOHA.Web.Models.Order>;
+
+        if (orders.Any())
+        {
+            foreach (var order in orders)
+            {
+                <div class="card mb-3 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5>
+                            Order #@order.Id
+                        </h5>
+
+                        <p>
+                            Date:
+                            @order.OrderDate.ToString("dd MMM yyyy")
+                        </p>
+
+                        <p>
+                            Total:
+                            ৳ @order.TotalAmount
+                        </p>
+
+                        <p>
+
+                            Status:
+
+                            @if (order.Status == "Pending")
+                            {
+                                <span class="badge bg-warning">
+                                    Pending
+                                </span>
+                            }
+                            else if (order.Status == "Processing")
+                            {
+                                <span class="badge bg-info">
+                                    Processing
+                                </span>
+                            }
+                            else if (order.Status == "Shipped")
+                            {
+                                <span class="badge bg-primary">
+                                    Shipped
+                                </span>
+                            }
+                            else if (order.Status == "Delivered")
+                            {
+                                <span class="badge bg-success">
+                                    Delivered
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Cancelled
+                                </span>
+                            }
+
+                        </p>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-danger">
+
+                No order found.
+
+            </div>
+        }
+    }
+
+</div>

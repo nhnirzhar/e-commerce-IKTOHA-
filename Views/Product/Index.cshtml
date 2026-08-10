@@ -1,0 +1,152 @@
+﻿@model IEnumerable<IKTOHA.Web.Models.Product>
+
+@{
+    var categories =
+        ViewBag.Categories as List<IKTOHA.Web.Models.Category>;
+}
+
+
+<h2>Products</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Add Product
+    </a>
+}
+
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm position-relative">
+               @*  @if (!item.SizeStocks.Any(x => x.Stock > 0))
+                {
+                    <span class="badge bg-dark position-absolute m-2">
+                        OUT OF STOCK
+                    </span>
+                }
+                else if (item.OldPrice.HasValue && item.OldPrice > item.Price)
+                {
+                    <span class="badge bg-danger position-absolute m-2">
+                        SALE
+                    </span>
+                } *@
+@*                 else if (item.CreatedAt >= DateTime.Now.AddDays(-15))
+                {
+                    <span class="badge bg-success position-absolute m-2">
+                        NEW
+                    </span>
+                } *@
+
+                @if (item.Images != null && item.Images.Any())
+                {
+                    <img src="@item.Images.First().ImageUrl"
+                         class="card-img-top"
+                         style="height:250px;object-fit:cover;" />
+                }
+                else if (!string.IsNullOrEmpty(item.ImageUrl))
+                {
+                    <img src="@item.ImageUrl"
+                         class="card-img-top"
+                         style="height:250px;object-fit:cover;" />
+                }
+                else
+                {
+                    <img src="/images/no-image.png"
+                         class="card-img-top"
+                         style="height:250px;object-fit:cover;" />
+                }
+
+                <div class="card-body">
+
+                    <h5>@item.Name</h5>
+
+                    <p>@item.ShortDescription</p>
+
+                    @if (item.OldPrice.HasValue &&
+                         item.OldPrice > item.Price)
+                    {
+                        <div>
+
+                            <span class="text-danger fw-bold">
+                                ৳ @item.Price
+                            </span>
+
+                            <br />
+
+                            <span class="text-muted text-decoration-line-through">
+                                ৳ @item.OldPrice
+                            </span>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="fw-bold">
+                            ৳ @item.Price
+                        </span>
+                    }
+                    @if (item.OldPrice.HasValue &&
+     item.OldPrice > item.Price)
+                    {
+                        var discount =
+                            Math.Round(
+                                ((item.OldPrice.Value - item.Price)
+                                / item.OldPrice.Value) * 100);
+
+                        <span class="badge bg-danger">
+                            -@discount%
+                        </span>
+                    }
+
+                    <p>
+                        Category: @item.Category?.Name
+                    </p>
+
+                    <!-- SIZE SUMMARY -->
+                    <p>
+                        @foreach (var s in item.SizeStocks)
+                        {
+                            <small class="text-muted">
+                                @s.Size:@s.Stock |
+                            </small>
+                        }
+                    </p>
+
+                    <a href="/Product/Details/@item.Id"
+                       class="btn btn-dark w-100">
+                        View Details
+                    </a>
+
+                    <div class="d-flex gap-2 mt-2">
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning flex-fill">
+
+                            Edit
+
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger flex-fill">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,36 @@
+﻿@model IKTOHA.Web.Models.Category
+
+<div class="container mt-4">
+
+    <h2>Delete Category</h2>
+
+    <div class="alert alert-danger">
+
+        Are you sure you want to delete:
+
+        <strong>@Model.Name</strong> ?
+
+    </div>
+
+    <form asp-action="Delete">
+
+        <input asp-for="Id"
+               type="hidden" />
+
+        <button type="submit"
+                class="btn btn-danger">
+
+            Delete
+
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>

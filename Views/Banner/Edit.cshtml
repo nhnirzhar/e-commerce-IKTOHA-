@@ -1,0 +1,62 @@
+﻿@model IKTOHA.Web.Models.Banner
+
+<h2>Edit Banner</h2>
+
+<form asp-action="Edit"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Title"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Subtitle</label>
+        <input asp-for="Subtitle"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Button Text</label>
+        <input asp-for="ButtonText"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Button Link</label>
+        <input asp-for="ButtonLink"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Banner Image</label>
+        <input type="file"
+               name="ImageFile"
+               class="form-control" />
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl"
+             style="max-height:150px;"
+             class="mb-3" />
+    }
+
+    <div class="form-check mb-3">
+        <input asp-for="IsActive"
+               class="form-check-input" />
+
+        <label asp-for="IsActive"
+               class="form-check-label">
+            Active Banner
+        </label>
+    </div>
+
+    <button class="btn btn-primary">
+        Save Changes
+    </button>
+</form>

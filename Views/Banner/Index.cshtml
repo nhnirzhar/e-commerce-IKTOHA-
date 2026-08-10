@@ -1,0 +1,58 @@
+﻿@model IEnumerable<IKTOHA.Web.Models.Banner>
+
+<h2>Banner Management</h2>
+
+<a asp-action="Create"
+   class="btn btn-primary mb-3">
+    Add Banner
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th width="180">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    <img src="@item.ImageUrl"
+                         width="250" />
+                </td>
+
+                <td>
+                    @item.Title
+                </td>
+
+                <td>
+                    @(item.IsActive ? "Active" : "Inactive")
+                </td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,42 @@
+﻿@model IKTOHA.Web.Models.Order
+
+<div class="container mt-5 text-center">
+
+    <div class="card shadow p-5">
+
+        <h1 class="text-success">
+            ✓ Order Placed Successfully
+        </h1>
+
+        <hr />
+
+        <h4>
+            Order #@Model.Id
+        </h4>
+
+        <p>
+            Thank you for shopping with IKTOHA.
+        </p>
+
+        <p>
+            We will contact you shortly.
+        </p>
+
+        <p>
+            Total Amount:
+            <strong>
+                ৳ @Model.TotalAmount
+            </strong>
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-dark">
+
+            Continue Shopping
+
+        </a>
+
+    </div>
+
+</div>

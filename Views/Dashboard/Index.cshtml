@@ -1,0 +1,124 @@
+﻿@using IKTOHA.Web.Models
+
+@{
+    var recentOrders =
+        ViewBag.RecentOrders as List<Order>;
+
+    var lowStocks =
+        ViewBag.LowStocks as List<ProductSizeStock>;
+}
+
+<h2 class="mb-4">
+    Admin Dashboard
+</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Orders</h5>
+                <h2>@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Total Revenue</h5>
+                <h2>৳ @ViewBag.TotalRevenue</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-dark text-white">
+            <div class="card-body">
+                <h5>Total Products</h5>
+                <h2>@ViewBag.TotalProducts</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning">
+            <div class="card-body">
+                <h5>Total Customers</h5>
+                <h2>@ViewBag.TotalCustomers</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<h4>Recent Orders</h4>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var order in recentOrders)
+        {
+            <tr>
+
+                <td>#@order.Id</td>
+
+                <td>@order.CustomerName</td>
+
+                <td>@order.Status</td>
+
+                <td>৳ @order.TotalAmount</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<hr />
+
+<h4>Low Stock Alerts</h4>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Size</th>
+            <th>Stock Left</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in lowStocks)
+        {
+            <tr>
+
+                <td>@item.Product.Name</td>
+
+                <td>@item.Size</td>
+
+                <td class="text-danger">
+                    @item.Stock
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

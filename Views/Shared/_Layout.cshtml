@@ -1,0 +1,263 @@
+﻿@using IKTOHA.Web.Models
+@using IKTOHA.Web.Extensions
+@using Microsoft.AspNetCore.Identity
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]
+        IKTOHA - Wear your identity</title>
+    <link rel="icon" type="image/png" href="~/uploads/logo/Logo.png">
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/css/site-custom.css" />
+    <link rel="stylesheet" href="~/IKTOHA.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <div class="bg-black text-white text-center py-2 small">
+        Nationwide Delivery Available |
+        WhatsApp: +8801581824364
+    </div>
+    
+        @{
+            var cart = Context.Session
+                .GetObject<List<CartItem>>("Cart")
+                ?? new List<CartItem>();
+
+            var cartCount = cart.Sum(x => x.Quantity);
+        }
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <img src="~/uploads/logo/3.jpeg"
+                         alt="IKTOHA"
+                         style="height:70px;width:auto;">
+                </a>
+
+                <button class="navbar-toggler"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="menu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index">
+                                    Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Product"
+                                   asp-action="Index">
+                                    Shop
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Category"
+                                   asp-action="Index">
+                                    Categories
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Banner"
+                                   asp-action="Index">
+                                    Banners
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                New Arrivals
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Cart"
+                               asp-action="Index">
+                                Cart (@cartCount)
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="TrackOrder"
+                               asp-action="Index">
+
+                                Track Order
+
+                            </a>
+                        </li>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Order"
+                               asp-action="Index">
+
+                                @(User.IsInRole("Admin")
+                                    ? "Manage Orders"
+                                    : "My Orders")
+
+                            </a>
+
+                        </li>
+                    }
+
+                        <form asp-controller="Product"
+                              asp-action="Index"
+                              method="get"
+                              class="d-flex mx-3">
+
+                            <input class="form-control me-2"
+                                   type="search"
+                                   name="searchTerm"
+                                   placeholder="Search products..." />
+
+                            <button class="btn btn-outline-light">
+                                <i class="fa fa-search"></i>
+                            </button>
+
+                        </form>
+
+                        <partial name="_LoginPartial" />
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+    
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-dark mt-5">
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <h5>IKTOHA</h5>
+                    <p>
+                        Premium fashion for modern gentlemen.
+                    </p>
+                    <p>
+                        Premium fashion for modern gentlemen.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Customer Care</h5>
+
+                    <p>
+                        +8801581824364
+                    </p>
+
+                    <p>
+                        iktohaclothing@gmail.com
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+
+                    <!-- Facebook Icon -->
+                    <a href="https://www.facebook.com/profile.php?id=61563031723469"
+                       target="_blank"
+                       class="text-decoration-none me-3"
+                       style="color: #1877F2;">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <!-- WhatsApp Icon -->
+                    <a href="https://wa.me/8801581824364"
+                       target="_blank"
+                       class="text-decoration-none whatsapp-float">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <div class="modal fade" id="imageModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content"> 
+
+                <div class="modal-body text-center">
+                    <img id="modalImage" class="img-fluid" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+        document.querySelectorAll(".product-img").forEach(img => {
+        img.addEventListener("click", function () {
+
+        document.getElementById("modalImage").src = this.src;
+
+        var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+        modal.show();
+
+        });
+        });
+
+        });
+    </script>
+
+</body>
+</html>
